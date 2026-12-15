@@ -1,6 +1,6 @@
 {
   "name": "stillpair",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check Apple Live Photo pairs by embedded ID across a folder of HEIC, JPEG and MOV files.",
   "type": "module",
   "private": true,

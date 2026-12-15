@@ -1,7 +1,8 @@
 import { chromium, firefox, webkit } from 'playwright'
 import { pathToFileURL } from 'node:url'
-import { resolve } from 'node:path'
-import { readFile } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
+import { tmpdir } from 'node:os'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { A, B, heif, jpeg, movie } from '../test/fixtures.mjs'
 
@@ -19,6 +20,38 @@ async function exportFile(page, kind) {
   await fits(page, '#export .popover')
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('#' + kind)])
   return readFile(await download.path(), 'utf8')
+}
+
+// Exercise the real Chromium drag data store from a file:// origin. Setting
+// an input's FileList cannot reproduce the legacy Entry API's EncodingError.
+async function testDrop(page) {
+  const root = await mkdtemp(join(tmpdir(), 'stillpair-drop-'))
+  const session = await page.context().newCDPSession(page)
+  const photo = join(root, '山.heic')
+  const film = join(root, 'clips', 'sunset.mov')
+  try {
+    await mkdir(join(root, 'clips'))
+    await writeFile(photo, heif(A))
+    await writeFile(film, movie(A))
+    await Promise.all(Array.from({ length: 105 }, (_, i) => writeFile(join(root, i + '.jpg'), jpeg())))
+    for (const files of [[root], [photo, film]]) {
+      await page.click('#reset')
+      for (const type of ['dragEnter', 'dragOver', 'drop']) {
+        await session.send('Input.dispatchDragEvent', {
+          type, x: 340, y: 420, data: { files, items: [], dragOperationsMask: 1 },
+        })
+      }
+      await page.locator('#rows .paired').waitFor()
+      const { summary, groups } = JSON.parse(await exportFile(page, 'json'))
+      assert.equal(summary.files, files.length === 1 ? 107 : 2)
+      assert.equal(summary.review, 0)
+      assert.equal(summary.counts.paired, 1)
+      if (files.length === 1) assert.match(groups[0].files[1].path, /clips\/sunset\.mov$/)
+    }
+  } finally {
+    await session.detach()
+    await rm(root, { recursive: true, force: true })
+  }
 }
 
 async function test(browser) {
@@ -84,6 +117,7 @@ async function test(browser) {
   const json2 = JSON.parse(await exportFile(page, 'json'))
   assert.equal(json2.summary.files, 51)
   assert.equal(json2.summary.review, 0)
+  if (browser.browserType() === chromium) await testDrop(page)
   assert.deepEqual(issues, [])
 }
 

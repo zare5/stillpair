@@ -20,7 +20,7 @@ const labels = {
   listing: ['Finding files…', '正在查找文件…'],
   scanning: ['Reading pairing IDs…', '正在读取配对标识…'],
   noFiles: ['No supported files found. Choose an extracted folder with photos or videos.', '没有找到支持的文件。请先解压，再选择照片或视频所在的文件夹。'],
-  failure: ['Could not read the full selection. Check access or choose a smaller folder.', '无法读取全部所选文件，请检查访问权限或选择较小的文件夹。'],
+  failure: ['Could not access the full selection. Try Choose folder or Choose files and check read permissions.', '无法读取全部所选文件。请检查读取权限，或改用“选择文件夹”和“选择文件”。'],
   report: ['Pairing report', '配对报告'],
   sample: ['Example', '示例'],
   reset: ['Start over', '重新检查'],

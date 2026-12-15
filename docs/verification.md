@@ -1,4 +1,4 @@
-# Verification notes for v1.0.0
+# Verification notes for v1.0.1
 
 ## Cross-check against ExifTool
 
@@ -37,3 +37,5 @@ If the IDs agree but playback fails, check the media itself and the import path.
 `npm test` needs Node.js 22+ and no installed packages. The [test fixtures](../test/fixtures.mjs) construct small metadata containers with invented IDs. Cases include both TIFF byte orders, split HEIF extents, nested QuickTime metadata, an unrelated UUID, a simulated 6 GiB movie and crossed filenames.
 
 After a [build](../README.md#verify-or-build), `npm run test:browser` runs Chromium against the standalone file URL. Set the `BROWSERS` environment variable to `chromium,firefox,webkit` to run all three engines after installing them with Playwright. The tests check file selection, merging scans, search, filtering, exports, language switching, pagination, narrow screens and unexpected HTTP requests.
+
+Chromium also tests dragging two loose files and a folder with 107 files into the local HTML. This exercises the browser's drag data store, including the case where older directory APIs fail on a `file://` page.
