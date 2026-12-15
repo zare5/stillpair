@@ -1,0 +1,27 @@
+name: Report a problem
+description: Unexpected grouping, file support, or a problem with the browser or CLI
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please keep private photos, videos, full reports, paths, and identifiers off public issues. Use invented filenames and label matching IDs A or B. Counts from `--summary` are safe to share.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What did you expect, and what happened?
+      placeholder: The photo has ID A and the video has ID A, but they showed up in separate groups.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Mention the export method, file extensions, and any edits or conversions.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: StillPair version, browser or Node version, and operating system
+    validations:
+      required: true

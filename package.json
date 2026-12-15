@@ -1,0 +1,20 @@
+{
+  "name": "stillpair",
+  "version": "1.0.0",
+  "description": "Check Apple Live Photo pairs by embedded ID across a folder of HEIC, JPEG and MOV files.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:zare5/stillpair",
+  "homepage": "https://zare5.github.io/stillpair/",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node scripts/browser-test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0"
+  }
+}

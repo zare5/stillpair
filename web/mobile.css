@@ -1,0 +1,98 @@
+@media (max-width: 1020px) {
+  .wrap { width: 91% }
+  .drop { padding: 32px 27px }
+  .drop-body { gap: 16px }
+  .primary, .secondary { padding-inline: 16px }
+  .tab { flex-direction: column-reverse; align-items: flex-start; gap: 6px }
+  .columns, .grid { grid-template-columns: 1.05fr 1.3fr 1.3fr .85fr 16px; gap: 12px; padding-inline: 18px }
+  .hero p { font-size: 16px }
+  .short-id { font-size: 12px }
+}
+@media (max-width: 840px) {
+  nav { height: 68px }
+  .navlinks { gap: 19px }
+  .github { padding-left: 18px }
+  .hero { padding-block: 35px; grid-template-columns: 1.1fr 1fr }
+  .hero h1 { font-size: 4.95vw }
+  .hero p { margin-top: 14px; font-size: 15px }
+  .drop { padding: 28px 20px }
+  .drop .upload-icon { display: none }
+  .drop h2 { font-size: 19px }
+  .formats { font-size: 12px }
+  .actions { gap: 9px }
+  .primary, .secondary { padding-inline: 13px; gap: 6px; font-size: 14px }
+  .example { padding: 18px 15px }
+  #examples { gap: 12px }
+  .columns, .grid { grid-template-columns: 1fr 1.3fr 1.3fr 16px }
+  .columns span:last-child, .short-id { display: none }
+  .record { flex-wrap: wrap; gap: 8px }
+  .path { min-width: calc(100% - 80px) }
+  .report-head .primary, .report-head .secondary { padding-inline: 11px }
+  .report-head h1 { font-size: 28px }
+}
+@media (max-width: 700px) {
+  .wrap { width: 90% }
+  nav { height: 62px }
+  .brand { font-size: 21px; gap: 8px }
+  .brand svg { width: 31px; height: 31px }
+  .navlinks { gap: 16px; font-size: 13px }
+  .github { padding: 0 }
+  .github:before, .github span, .navlinks > [data-help] { display: none }
+  .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 0 18px }
+  .hero h1, :lang(zh-CN) .hero h1 { font-size: clamp(32px, 8.9vw, 48px) }
+  .eyebrow { font-size: 10.5px; margin-bottom: 11px }
+  .hero p, :lang(zh-CN) .hero p { max-width: 410px; margin-top: 13px; font-size: 14.5px; line-height: 1.5; text-wrap: balance }
+  .scene { width: min(78%, 300px); margin-top: 13px }
+  .drop { flex-direction: column; text-align: center; padding: 21px 11px; gap: 16px; border-radius: 15px }
+  .drop .actions, .drop-body { justify-content: center; width: 100% }
+  .formats { margin-top: 4px; font-size: 11.5px; letter-spacing: 0 }
+  .actions .icon { width: 16px; height: 16px }
+  .drop .primary, .drop .secondary { height: 42px; font-size: 13px; padding-inline: 11px }
+  .subline { flex-direction: column; margin-top: 14px; font-size: 13px; gap: 18px }
+  .examples { margin: 36px 0 }
+  .examples h2 { font-size: 18px }
+  #examples { grid-template-columns: 1fr }
+  .example { display: grid; grid-template-columns: minmax(110px, 40%) 1fr; align-items: center; row-gap: 6px; padding: 16px }
+  .example .badge { grid-row: 1 / 3; margin: 0 }
+  .example-file { font-size: 13px; margin: 0 }
+  footer { flex-direction: column-reverse; padding-block: 21px; font-size: 12px }
+  footer > div { gap: 20px; flex-wrap: wrap; justify-content: center }
+  #results { margin: 27px 0 40px }
+  .report-head { align-items: stretch; flex-direction: column }
+  .report-head .actions { justify-content: flex-start; position: relative }
+  .report-head details { position: static }
+  #export { margin-left: auto }
+  .report-head .primary, .report-head .secondary { height: 38px; font-size: 13px; padding-inline: 12px }
+  .tabs { gap: 8px; margin: 20px 0 15px; grid-template-columns: 1fr 1fr }
+  .tab { flex-direction: row; align-items: center; font-size: 13px; padding: 10px 12px; border-radius: 10px }
+  .tab strong { font-size: 20px }
+  .sheet { border-radius: 13px }
+  .tools { padding: 14px; flex-wrap: wrap; gap: 10px }
+  .search, select { width: 100% }
+  .search input, select { font-size: 16px }
+  .columns { display: none }
+  .grid { display: grid; padding: 14px 16px; grid-template-columns: 1fr 16px; gap: 8px; font-size: 13px }
+  .status { flex-direction: row; align-items: center; gap: 7px; flex-wrap: wrap; grid-column: 1 }
+  .grid > .icon { grid-column: 2; grid-row: 1 }
+  .file { grid-column: 1 / 3 }
+  .file.absent { display: none }
+  .explain { padding: 0 16px 14px; font-size: 13px }
+  .identifier { font-size: 11.5px; max-width: 100% }
+  .pages { padding: 13px 12px; gap: 8px; flex-wrap: wrap }
+  .pages .secondary { font-size: 12px; padding: 0 9px; margin-left: 4px }
+  .caution { font-size: 12px }
+  #add .popover { right: auto; left: 0 }
+  dialog { padding: 22px }
+}
+@media (max-width: 400px) {
+  .report-head .actions { gap: 6px }
+  .report-head .primary, .report-head .secondary { font-size: 12px; padding-inline: 9px }
+  .report-head .actions .icon, .drop .actions .icon { display: none }
+  .example { grid-template-columns: 106px 1fr; padding: 14px 10px }
+  .example-file { gap: 6px; font-size: 12px }
+  .drop .primary, .drop .secondary { padding-inline: 12px }
+  footer > div { gap: 12px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+}

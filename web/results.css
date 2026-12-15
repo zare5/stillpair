@@ -1,0 +1,71 @@
+#progress { text-align: center; margin: 120px auto; max-width: 440px }
+#progress .upload-icon { margin: auto auto 20px }
+#progress h2 { margin-bottom: 25px }
+#progress p { margin: 12px 0 24px; font-variant-numeric: tabular-nums }
+progress { accent-color: var(--green); width: 100% }
+#results { margin: 44px 0 66px }
+.report-head { gap: 16px }
+.report-head h1 { font-size: 35px; letter-spacing: -.044em; display: flex; align-items: center; gap: 14px }
+#sample { letter-spacing: 0; color: var(--green); background: var(--tint); font-weight: 580 }
+.report-head p { margin-top: 5px; font-size: 14px }
+.report-head .primary, .report-head .secondary { font-size: 14px; padding-inline: 16px; height: 41px }
+.actions details { position: relative }
+.popover { border-radius: 12px; right: 0; width: 212px; top: calc(100% + 8px); z-index: 2; padding: 6px; box-shadow: 0 8px 40px #152e2420; position: absolute; background: #fff; border: 1px solid var(--line) }
+.popover button { justify-content: flex-start; padding: 11px 12px; width: 100%; border-radius: 7px; font-size: 14px }
+.popover button:hover { background: var(--paper) }
+.popover small { display: block; padding: 10px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-block: 28px 22px }
+.tab {
+  padding: 17px 19px; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 13px;
+  display: flex; justify-content: space-between; gap: 8px; font-weight: 560; font-size: 14px; color: var(--muted);
+}
+.tab strong { font-size: 26px; font-weight: 630; color: var(--ink); line-height: 1.2; letter-spacing: -.04em }
+.tab[data-key="review"] strong, .warning { color: var(--gold) }
+.tab[data-key="matches"] strong { color: var(--green) }
+.tab:hover { border-color: #99b9aa }
+.tab[aria-pressed=true] { border-color: var(--green); color: var(--green); box-shadow: 0 0 0 .5px var(--green); background: #edf6f0 }
+.sheet { scroll-margin: 10px; box-shadow: var(--shadow); background: white; border: 1px solid var(--line); border-radius: 16px }
+.tools { padding: 18px 22px; gap: 16px }
+.search { position: relative; width: min(420px, 60%) }
+.search .icon { position: absolute; left: 12px; top: 10px; color: #657774; pointer-events: none }
+.search input, select { height: 40px; background: white; border-radius: 9px; font-size: 14px; border: 1px solid #d4dfd8; padding: 0 12px }
+.search input { padding-left: 39px; width: 100% }
+.search input::placeholder { color: #687872 }
+select { cursor: pointer; min-width: 162px }
+.columns, .grid { display: grid; grid-template-columns: 1.04fr 1.5fr 1.5fr .78fr 20px; gap: 16px; align-items: center; padding-inline: 24px }
+.columns { font-size: 12px; font-weight: 630; color: var(--muted); background: #f5f7f5; padding-block: 11px; border-top: 1px solid #e7ece8 }
+.row { border-top: 1px solid #e5eae6 }
+.grid { min-height: 65px; padding-block: 14px; font-size: 14px }
+.grid > * { min-width: 0 }
+.grid > .icon { width: 16px; height: 16px; color: #64766f; transition: transform .16s }
+.row[open] .grid > .icon { transform: rotate(90deg) }
+.grid:hover, .row[open] { background: #f8fbf9 }
+.status { display: flex; flex-direction: column; align-items: flex-start; gap: 3px }
+.status small { font-size: 11.5px; color: var(--muted) }
+.status .warning { color: #a23529 }
+.file { display: flex; gap: 9px; align-items: center; font-weight: 485 }
+.name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.short-id, .identifier { font: 13px ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: -.035em; overflow-wrap: anywhere; color: var(--muted) }
+.extra { color: var(--green); flex: none }
+.explain { padding: 0 24px 20px; font-size: 14px }
+.explain p { padding-bottom: 12px; max-width: 800px }
+.record { border-top: 1px solid var(--line); display: flex; align-items: baseline; padding-block: 10px; gap: 16px }
+.type { width: 72px; font-weight: 580; font-size: 12px; color: var(--muted) }
+.path { flex: 1; overflow-wrap: anywhere; white-space: pre-wrap }
+.identifier { text-align: left; color: var(--green); font-size: 13px }
+.identifier .icon { height: 16px; width: 16px }
+.record-note { color: var(--muted); font-size: 13px }
+.empty { text-align: center; padding: 52px 16px }
+.pages { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 16px 24px }
+.pages .secondary { height: 36px; font-size: 13px; padding: 0 12px; margin-left: 8px; border-radius: 7px }
+.caution { margin-top: 17px; gap: 9px; font-size: 13px; align-items: flex-start }
+.caution .icon { margin-top: 2px }
+dialog { color: var(--ink); border: 0; border-radius: 19px; width: min(535px, 92%); padding: 30px; max-height: 87vh }
+dialog::backdrop { background: #0d2d2869 }
+dialog form { float: right }
+dialog form button { border-radius: 50%; background: var(--paper); height: 33px; width: 33px }
+dialog h3 { font-size: 16px; margin: 22px 0 6px; letter-spacing: -.01em }
+dialog p { font-size: 14.5px }
+#message { position: fixed; z-index: 4; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 15px 24px; background: var(--ink); border-radius: 10px; color: white; font-size: 14px; max-width: 92%; width: max-content }
+#drag { pointer-events: none; position: fixed; z-index: 3; inset: 0; display: grid; place-items: center; background: #effbf5f2; outline: 2px dashed var(--green); outline-offset: -18px }
+#drag p { font-size: 25px; font-weight: 630; color: var(--green) }

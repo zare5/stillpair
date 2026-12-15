@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="{{policy}}">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f6">
+  <meta name="description" content="Check Apple Live Photo pairs in your browser. Find missing MOV files, renamed HEIC and JPEG companions, and mismatched IDs. Read-only. No uploads.">
+  <title>StillPair — Apple Live Photo pair checker</title>
+  <link rel="icon" href="{{favicon}}">
+  <style>{{styles}}</style>
+</head>
+<body>
+  {{icons}}
+  <header>
+    <nav class="wrap">
+      <button class="brand" id="home" aria-label="StillPair">{{mark}}StillPair</button>
+      <div class="navlinks">
+        <button data-help data-t="help">How it works</button>
+        <button id="language">{{i language}}<span data-t="language">中文</span></button>
+        <a class="github" href="https://github.com/zare5/stillpair" target="_blank" rel="noopener noreferrer" aria-label="GitHub">{{i github}}<span>GitHub</span></a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <input hidden type="file" id="files" multiple accept=".heic,.heif,.jpg,.jpeg,.mov,.mp4,.m4v">
+    <input hidden type="file" id="folder" multiple webkitdirectory>
+    <noscript>Enable JavaScript to inspect files locally. StillPair does not upload your files.</noscript>
+    <section id="start">
+      <div class="hero">
+        <div>
+          <div class="eyebrow" data-t="eyebrow">Apple Live Photo checker</div>
+          <h1><span data-t="lead">Find the other half</span><br><span data-t="of">of your </span><em data-t="subject">Live Photos.</em></h1>
+          <p data-t="intro">Match photos to videos by their embedded IDs, even if the files were renamed or moved to different folders.</p>
+        </div>
+        <div class="scene">{{scene}}</div>
+      </div>
+      <div class="drop">
+        <div class="drop-body">
+          <div class="upload-icon">{{i folder}}<b>+</b></div>
+          <div><h2 data-t="drop">Drop files or folders here</h2><p class="formats">HEIC · HEIF · JPG · JPEG · MOV · MP4 · M4V</p></div>
+        </div>
+        <div class="actions">
+          <button class="primary" data-pick="folder">{{i folder}}<span data-t="folder">Choose folder</span></button>
+          <button class="secondary" data-pick="files">{{i files}}<span data-t="files">Choose files</span></button>
+        </div>
+      </div>
+      <div class="subline">
+        <span>{{i lock}}<span data-t="privacy">Read-only. Your files stay on this device.</span></span>
+        <a href="#demo" class="text-link" id="demo"><span data-t="demo">Try a sample scan</span>{{i arrow}}</a>
+      </div>
+      <div class="examples">
+        <h2 data-t="examples">What StillPair can spot</h2>
+        <div id="examples"></div>
+      </div>
+    </section>
+    <section id="progress" hidden aria-live="polite">
+      <div class="upload-icon">{{i folder}}</div>
+      <h2 id="progress-title"></h2>
+      <progress id="meter" aria-label="Scan"></progress>
+      <p id="progress-text"></p>
+      <button class="secondary" id="cancel" data-t="cancel">Cancel</button>
+    </section>
+    <section id="results" hidden>
+      <div class="report-head">
+        <div>
+          <h1 tabindex="-1" id="heading"><span data-t="report">Pairing report</span><span id="sample" data-t="sample">Example</span></h1>
+          <p id="totals"></p>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="reset">{{i restart}}<span></span></button>
+          <details id="add">
+            <summary class="secondary">{{i plus}}<span data-t="add">Add files</span></summary>
+            <div class="popover">
+              <button data-pick="folder">{{i folder}}<span data-t="folder">Choose folder</span></button>
+              <button data-pick="files">{{i files}}<span data-t="files">Choose files</span></button>
+            </div>
+          </details>
+          <details id="export">
+            <summary class="primary">{{i export}}<span data-t="export">Export</span></summary>
+            <div class="popover">
+              <button id="csv" data-t="csv">Download CSV</button>
+              <button id="json" data-t="json">Download JSON</button>
+              <button id="summary" data-t="summary">Copy counts only</button>
+              <small data-t="exportNote">Downloads include all paths and IDs.</small>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div class="sheet">
+        <div class="tools">
+          <label class="search">{{i search}}<input type="search" id="search" autocomplete="off" spellcheck="false" maxlength="256"></label>
+          <select id="filter"></select>
+        </div>
+        <div class="columns" aria-hidden="true">
+          <span data-t="result">Result</span><span data-t="photo">Still image</span><span data-t="video">Motion clip</span><span data-t="id">Content ID</span>
+        </div>
+        <div id="rows"></div>
+        <div class="pages">
+          <span id="page-label" role="status"></span>
+          <div><button class="secondary" id="prev" data-t="prev">Previous</button><button class="secondary" id="next" data-t="next">Next</button></div>
+        </div>
+      </div>
+      <p class="caution">{{i alert}}<span data-t="caution">Only the selected files were checked. An unmatched ID does not prove a file was lost.</span></p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>StillPair <span class="ver">v{{version}}</span></span>
+    <div>
+      <button data-help data-t="help">How it works</button>
+      <a href="https://github.com/zare5/stillpair/releases/latest/download/stillpair.html" data-t="offline">Download offline</a>
+      <a href="https://github.com/zare5/stillpair" target="_blank" rel="noopener noreferrer" data-t="source">Source code</a>
+    </div>
+  </footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button aria-label="Close">{{i close}}</button></form>
+    <h2 id="guide-title" data-t="help">How it works</h2>
+    <div id="guide-body"></div>
+  </dialog>
+  <div id="drag" hidden><p data-t="drop">Drop files or folders here</p></div>
+  <div id="message" role="status" hidden></div>
+  <script>{{script}}</script>
+</body>
+</html>
